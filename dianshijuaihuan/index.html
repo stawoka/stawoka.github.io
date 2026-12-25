@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电视剧ai换脸_影视AI换脸技术_电视剧换脸案例解析</title>
+<meta name="description" content="电视剧AI换脸专题：解析影视剧AI换脸技术原理、制作流程、典型案例与合规风险，帮助从业者与观众看懂数字化演员替换的现状与趋势。">
+<meta name="keywords" content="电视剧ai换脸,影视AI换脸技术,电视剧换脸案例,AI演员替换,数字人影视制作">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="canonical" href="https://www.tvfaceai.cn/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "视界换脸志",
+  "alternateName": "电视剧ai换脸",
+  "url": "https://www.tvfaceai.cn/",
+  "description": "电视剧AI换脸技术、案例与合规解析专题站",
+  "inLanguage": "zh-CN"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "视界换脸志",
+  "url": "https://www.tvfaceai.cn/",
+  "logo": "https://www.tvfaceai.cn/logo.png",
+  "foundingDate": "2023-04-11",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "CN",
+    "addressLocality": "杭州"
+  }
+}
+</script>
+<style>
+:root{
+  --ink:#12233b;
+  --ink-2:#31465f;
+  --paper:#f4f7fb;
+  --card:#ffffff;
+  --line:#dde5ef;
+  --brand:#1d6fd6;
+  --brand-2:#0f4fa8;
+  --accent:#e2562b;
+  --accent-2:#ffb703;
+  --muted:#5d7089;
+  --radius:16px;
+  --shadow:0 8px 26px rgba(18,35,59,.09);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.72;
+  font-size:clamp(15px,1.05vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h1{font-size:clamp(1.75rem,4.4vw,2.9rem);letter-spacing:.5px}
+h2{font-size:clamp(1.35rem,2.6vw,2rem)}
+h3{font-size:clamp(1.05rem,1.7vw,1.25rem)}
+p{margin:0 0 1em}
+.wrap{width:min(100% - 2.2rem,var(--max));margin-inline:auto}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,247,251,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:66px}
+.logo{font-weight:800;font-size:1.18rem;color:var(--ink);display:flex;align-items:center;gap:.5rem;letter-spacing:.4px}
+.logo:hover{text-decoration:none;color:var(--brand-2)}
+.logo-dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--brand),var(--accent-2));display:inline-block}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:.45rem .7rem;font-size:1rem;color:var(--ink);cursor:pointer;
+}
+.nav{display:flex;gap:.25rem;align-items:center;flex-wrap:wrap}
+.nav a{
+  padding:.5rem .8rem;border-radius:9px;color:var(--ink-2);font-weight:600;font-size:.95rem;
+  transition:background .2s,color .2s;
+}
+.nav a:hover{background:#e6eefa;color:var(--brand-2);text-decoration:none}
+.nav a:focus-visible,.btn:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #9ec5f5;outline-offset:2px}
+.nav a.active{background:var(--brand);color:#fff}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(1200px 420px at 12% -10%,rgba(29,111,214,.16),transparent 60%),
+    radial-gradient(900px 380px at 92% 0%,rgba(226,86,43,.13),transparent 60%),
+    linear-gradient(180deg,#ffffff 0%,var(--paper) 100%);
+  padding:clamp(2.2rem,6vw,4.4rem) 0 clamp(2rem,5vw,3.4rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.eyebrow{
+  display:inline-block;background:#e3edfc;color:var(--brand-2);font-weight:700;font-size:.82rem;
+  padding:.3rem .75rem;border-radius:999px;letter-spacing:.6px;margin-bottom:1rem;
+}
+.hero p.lead{font-size:clamp(1rem,1.35vw,1.12rem);color:var(--ink-2);max-width:38em}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.3rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;border:none;
+  padding:.72rem 1.25rem;border-radius:11px;font-weight:700;font-size:.96rem;
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(29,111,214,.3)}
+.btn-primary:hover{background:var(--brand-2);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-2);border:1.5px solid #c6dbf7}
+.btn-ghost:hover{background:#e9f1fd;transform:translateY(-2px);text-decoration:none}
+.hero-media{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
+.hero-media img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.8rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:.85rem .9rem}
+.stat b{display:block;font-size:clamp(1.1rem,2vw,1.5rem);color:var(--brand-2)}
+.stat span{font-size:.82rem;color:var(--muted)}
+
+/* Sections */
+section{padding:clamp(2.2rem,5vw,3.6rem) 0}
+.sec-head{max-width:52em;margin-bottom:1.6rem}
+.sec-head p{color:var(--muted);margin:0}
+.section-alt{background:#fff;border-block:1px solid var(--line)}
+
+/* Filters */
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.3rem}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.42rem .95rem;
+  font-size:.9rem;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.18s;
+}
+.chip:hover{border-color:#a8c8f2;color:var(--brand-2)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;flex:1;min-width:200px;max-width:340px}
+.search-box input{border:none;background:transparent;outline:none;font-size:.92rem;color:var(--ink);width:100%}
+.search-box svg{flex:none;opacity:.55}
+
+/* Cards grid */
+.grid{display:grid;gap:clamp(.9rem,2vw,1.35rem)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c5d8f2}
+.card-media{position:relative;overflow:hidden;background:#e9eef6}
+.card-media img{aspect-ratio:16/9;object-fit:cover;width:100%;transition:transform .4s ease}
+.card:hover .card-media img{transform:scale(1.05)}
+.card-tag{
+  position:absolute;top:.65rem;left:.65rem;background:rgba(15,27,45,.82);color:#fff;
+  font-size:.74rem;font-weight:700;padding:.22rem .6rem;border-radius:7px;letter-spacing:.4px;
+}
+.card-body{padding:1rem 1.05rem 1.05rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{margin-bottom:.45rem}
+.card-body p{color:var(--ink-2);font-size:.93rem;margin-bottom:1rem;flex:1}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.83rem;color:var(--muted)}
+.actions{display:flex;gap:.4rem}
+.icon-btn{
+  background:#f1f5fb;border:1px solid var(--line);border-radius:9px;padding:.32rem .6rem;
+  font-size:.82rem;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;
+  transition:.18s;font-family:inherit;
+}
+.icon-btn:hover{background:#e3edfc;border-color:#b8d3f5;color:var(--brand-2)}
+.icon-btn.on{background:#eaf3ff;border-color:var(--brand);color:var(--brand-2);font-weight:700}
+.icon-btn.on.like{background:#fff0e9;border-color:var(--accent);color:#b8431e}
+.empty{display:none;text-align:center;color:var(--muted);padding:2rem 0;border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+/* Process timeline */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem;position:relative;transition:.2s}
+.step:hover{border-color:#bcd5f5;box-shadow:0 6px 20px rgba(18,35,59,.07)}
+.step .num{
+  display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),#4a94e8);color:#fff;font-weight:800;margin-bottom:.6rem;
+}
+.step p{font-size:.92rem;color:var(--ink-2);margin:0}
+
+/* About / facts */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3.5vw,2.6rem);align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.fact-list{list-style:none;padding:0;margin:0}
+.fact-list li{padding:.62rem 0;border-bottom:1px dashed var(--line);display:flex;gap:.6rem;align-items:flex-start}
+.fact-list li:last-child{border-bottom:none}
+.fact-list b{color:var(--brand-2)}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:13px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;font-family:inherit;font-size:1rem;font-weight:700;
+  color:var(--ink);padding:.95rem 1.1rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:#f6f9fe}
+.faq-q .plus{color:var(--brand);font-size:1.25rem;line-height:1;transition:transform .2s}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.1rem 1.05rem;color:var(--ink-2);font-size:.94rem}
+.faq-item.open .faq-a{display:block}
+
+/* Subscribe / CTA */
+.cta-band{
+  background:linear-gradient(135deg,#12233b 0%,#1b4a86 62%,#2a6fbf 100%);
+  color:#eaf1fb;border-radius:22px;padding:clamp(1.5rem,4vw,2.6rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+}
+.cta-band h2{color:#fff}
+.cta-band p{color:#c8daf2;margin-bottom:0}
+.cta-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.cta-form input{
+  flex:1;min-width:170px;border-radius:11px;border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.1);color:#fff;padding:.72rem .9rem;font-family:inherit;outline:none;
+}
+.cta-form input::placeholder{color:#a9c1e0}
+.cta-form input:focus{border-color:#fff;background:rgba(255,255,255,.18)}
+.cta-note{font-size:.8rem;color:#a9c1e0;margin-top:.5rem}
+
+/* Footer */
+footer{background:#0f1b2d;color:#b9cbe4;padding:2.4rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:1.8rem}
+footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+footer a{color:#b9cbe4}
+footer a:hover{color:#fff}
+footer ul{list-style:none;padding:0;margin:0;line-height:2}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.13);margin-top:1.8rem;padding-top:1rem;font-size:.84rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* Toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#12233b;color:#fff;padding:.7rem 1.15rem;border-radius:11px;font-size:.9rem;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .25s,transform .25s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.15rem;
+  box-shadow:0 8px 22px rgba(29,111,214,.4);opacity:0;pointer-events:none;transition:.25s;z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-2)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+  .cta-band{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.6rem 1.1rem 1rem;gap:.15rem;
+    box-shadow:0 12px 26px rgba(18,35,59,.12);display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .6rem}
+  .stats{grid-template-columns:1fr 1fr}
+  .grid-3{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .header-inner{position:relative}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top"><span class="logo-dot" aria-hidden="true"></span>电视剧ai换脸</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#cases">案例库</a>
+      <a href="#process">制作流程</a>
+      <a href="#insight">行业观察</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">订阅动态</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">影视数字化专题 · 2026</span>
+        <h1>电视剧AI换脸：从技术原理到荧屏实践</h1>
+        <p class="lead">当剧集拍摄完成却遇上演员意外、形象争议或档期冲突，电视剧AI换脸正成为一种高效的补救与创作手段。本专题梳理影视级换脸的技术路径、真实应用场景、审美边界与合规要求，帮助导演、后期团队与普通观众看懂这场发生在镜头之后的数字变革。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cases">查看换脸案例库</a>
+          <a class="btn btn-ghost" href="#process">了解制作流程</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>40+</b><span>公开应用剧集案例跟踪</span></div>
+          <div class="stat"><b>4 步</b><span>影视级换脸标准流程</span></div>
+          <div class="stat"><b>72h</b><span>单集紧凑补拍窗口参考</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1200&q=70" alt="影视后期制作机房中，技术人员在监视器前比对电视剧AI换脸前后画面" loading="eager" width="1200" height="750">
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" class="section-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>电视剧AI换脸案例库</h2>
+        <p>按技术用途筛选真实的影视级换脸应用场景。点击标签过滤，或输入关键词即时检索，查看每条案例的技术要点与制作周期参考。</p>
+      </div>
+
+      <div class="toolbar">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="补救" aria-pressed="false">演员补救</button>
+        <button class="chip" data-filter="年龄" aria-pressed="false">年龄调整</button>
+        <button class="chip" data-filter="特效" aria-pressed="false">特效替身</button>
+        <button class="chip" data-filter="多语" aria-pressed="false">多语版本</button>
+        <label class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="searchInput" type="search" placeholder="搜索案例、剧种或技术关键词" aria-label="搜索案例">
+        </label>
+      </div>
+
+      <div class="grid grid-3" id="caseGrid">
+        <article class="card" data-tags="补救">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=70" alt="摄影棚内剧组补拍镜头，用于电视剧AI换脸的角色替换" loading="lazy" width="900" height="506">
+            <span class="card-tag">演员补救</span>
+          </div>
+          <div class="card-body">
+            <h3>主角档期冲突的紧急替换</h3>
+            <p>剧集杀青后主演无法返场补拍，制作方采用电视剧AI换脸将补拍演员的面部特征精确迁移至原镜头，保留原演出身体表演与台词节奏。</p>
+            <div class="card-meta">
+              <span>补拍 + 精修 · 约 5 天</span>
+              <div class="actions">
+                <button class="icon-btn like" data-like="12" aria-label="点赞该案例">👍 <span>12</span></button>
+                <button class="icon-btn fav" aria-label="收藏该案例">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="年龄 特效">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=900&q=70" alt="古装年代剧拍摄现场，剧组用数字技术进行角色年龄合成" loading="lazy" width="900" height="506">
+            <span class="card-tag">年龄调整</span>
+          </div>
+          <div class="card-body">
+            <h3>跨年代叙事中的青年形象</h3>
+            <p>年代剧回忆段落需要呈现角色二十岁面貌，团队以演员本人素材训练模型，在电视剧AI换脸环节完成面部年轻化，保证同一演员的气质连续性。</p>
+            <div class="card-meta">
+              <span>训练 + 逐帧修型 · 约 8 天</span>
+              <div class="actions">
+                <button class="icon-btn like" data-like="28" aria-label="点赞该案例">👍 <span>28</span></button>
+                <button class="icon-btn fav" aria-label="收藏该案例">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="特效">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=70" alt="特技演员在绿幕前完成动作拍摄，后期以AI换脸合成角色面孔" loading="lazy" width="900" height="506">
+            <span class="card-tag">特效替身</span>
+          </div>
+          <div class="card-body">
+            <h3>高危动作的替身换脸</h3>
+            <p>高难度威亚与爆破镜头由特技演员完成，后期通过面部替换与光照重匹配，使动作戏面部与主演一致，同时显著降低拍摄风险与成本。</p>
+            <div class="card-meta">
+              <span>动作镜头 · 约 12 天</span>
+              <div class="actions">
+                <button class="icon-btn like" data-like="19" aria-label="点赞该案例">👍 <span>19</span></button>
+                <button class="icon-btn fav" aria-label="收藏该案例">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="多语 补救">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=70" alt="剪辑工作站屏幕显示多语版本口型对齐与面部合成预览" loading="lazy" width="900" height="506">
+            <span class="card-tag">多语版本</span>
+          </div>
+          <div class="card-body">
+            <h3>海外发行版的口型适配</h3>
+            <p>面向海外市场的剧集需要配音与口型一致，电视剧AI换脸结合口型驱动技术生成对应语种的面部运动，让观众在配音版本中仍感到自然。</p>
+            <div class="card-meta">
+              <span>口型驱动 · 按集计费</span>
+              <div class="actions">
+                <button class="icon-btn like" data-like="33" aria-label="点赞该案例">👍 <span>33</span></button>
+                <button class="icon-btn fav" aria-label="收藏该案例">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="补救">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1571613316887-6f8d5cbf7ef7?auto=format&fit=crop&w=900&q=70" alt="后期团队讨论人物面部一致性校正方案" loading="lazy" width="900" height="506">
+            <span class="card-tag">演员补救</span>
+          </div>
+          <div class="card-body">
+            <h3>形象争议后的品牌安全处理</h3>
+            <p>部分项目在播出前发现观众对选角存在争议，片方在严格遵守合同前提下改用已获授权的替换演员，通过整段换脸避免剧情断裂。</p>
+            <div class="card-meta">
+              <span>整段替换 · 约 15 天</span>
+              <div class="actions">
+                <button class="icon-btn like" data-like="7" aria-label="点赞该案例">👍 <span>7</span></button>
+                <button class="icon-btn fav" aria-label="收藏该案例">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="特效 年龄">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1521133573892-e44906baee46?auto=format&fit=crop&w=900&q=70" alt="古装剧服化道造型与人物数字替换合成的银幕效果" loading="lazy" width="900" height="506">
+            <span class="card-tag">造型一致</span>
+          </div>
+          <div class="card-body">
+            <h3>跨季同角色的面孔统一</h3>
+            <p>续季更替演员后，观众容易出戏。通过统一训练面部模型，电视剧AI换脸让新旧镜头中的角色保持可识别的同一张脸，为IP延续提供方案。</p>
+            <div class="card-meta">
+              <span>跨季素材 · 约 10 天</span>
+              <div class="actions">
+                <button class="icon-btn like" data-like="16" aria-label="点赞该案例">👍 <span>16</span></button>
+                <button class="icon-btn fav" aria-label="收藏该案例">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyTip">未找到匹配的案例，换个关键词或点击“全部”查看所有条目。</p>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>影视级电视剧AI换脸制作流程</h2>
+        <p>换脸不是一键滤镜。真正能在卫视与流媒体播出、经得起逐帧质检的电视剧AI换脸，需要素材拍摄、模型训练、逐帧合成与光影融合四道关口。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="num">1</span>
+          <h3>素材与标记</h3>
+          <p>补拍或调用原素材，保证机位、焦距与灯光接近；对面部关键点进行标注，明确遮挡、妆容与表情幅度范围。</p>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <h3>模型训练</h3>
+          <p>使用目标演员多角度剧照与视频训练面部模型，重点覆盖侧脸、光线变化与夸张表情，控制泛化误差，避免“塑料脸”。</p>
+        </div>
+        <div class="step">
+          <span class="num">3</span>
+          <h3>逐帧合成</h3>
+          <p>将生成面部贴合到原表演之上，同步处理头部运动、眨眼、口型与发丝遮挡，需要美术与动画师逐镜头校对。</p>
+        </div>
+        <div class="step">
+          <span class="num">4</span>
+          <h3>融合与质检</h3>
+          <p>统一肤色、噪点、景深与镜头畸变，随后进行大屏审片：运动模糊、闪烁、眼神光是电视剧AI换脸最容易被观众察觉的细节。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt" id="insight">
+    <div class="wrap split">
+      <div>
+        <h2>行业观察：换脸技术正在改变剧集生产方式</h2>
+        <p>近两年，电视剧AI换脸从“新闻里的应急手段”逐渐变成后期流程中的常规工具。它降低了重拍成本，也让创作拥有了更大的弹性：演员可以在状态最好的时段完成核心表演，剩余的细节由数字化流程补齐。</p>
+        <p>但技术并不等于播出标准。观众对大屏面部细节极其敏感，轻微的面部僵硬、表情脱节都会削弱代入感。因此成熟的片方通常会设定严格的验收线：特写镜头单独审、连续镜头对比审、最终成片整体审。</p>
+        <ul class="fact-list">
+          <li><span>①</span><span><b>授权先行：</b>使用演员肖像训练模型前，需要明确授权范围、期限与用途，合同中应覆盖后续发行版本。</span></li>
+          <li><span>②</span><span><b>片尾标注：</b>公开项目中越来越多的片方在字幕中说明数字化演员替换，以提升信息透明度。</span></li>
+          <li><span>③</span><span><b>成本重排：</b>电视剧AI换脸将部分补拍费用转移到后期，但逐帧精修的人力投入不可低估。</span></li>
+          <li><span>④</span><span><b>观众反馈：</b>对换脸镜头的评价常集中在眼神与口型，制作团队应优先投入这两处的质量控制。</span></li>
+        </ul>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1518929714679-20bda8f95b9d?auto=format&fit=crop&w=1000&q=70" alt="影视后期调色与合成工位，用于电视剧AI换脸后的画面融合与色彩统一" loading="lazy" width="1000" height="700">
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>电视剧AI换脸常见问题</h2>
+        <p>关于技术成本、周期、观感与合规的高频疑问，展开查看解答。</p>
+      </div>
+
+      <div class="faq-item open">
+        <button class="faq-q" aria-expanded="true">电视剧AI换脸会花多久的后期时间？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">单集内零散镜头通常需要 3 至 7 个工作日完成训练与合成；整段角色替换则以 10 至 15 天为常见区间。时间主要消耗在逐帧质检与光影融合，而非模型本身。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">为什么有些换脸镜头看起来很不自然？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">常见原因是训练素材不足导致侧脸与夸张表情失真，以及肤色、噪点、景深未与原始镜头统一。眼神光和口型不同步也是观众最敏感的两个破绽。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">使用电视剧AI换脸需要哪些授权？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">至少需要目标演员的肖像使用与数字形象授权，明确使用作品范围、发行渠道、授权期限及是否允许二次加工。替换原演员时还应处理原有合同的终止与署名安排。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">观众如何分辨换脸与正常拍摄？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">可留意面部边缘与发丝交界处的模糊、同一镜头内面部与身体的噪点差异、以及说话时牙齿与下颌运动的不协调。不过高质量合成在大屏上也已很难单凭肉眼辨认。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">换脸技术会影响演员职业吗？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">它更多是生产工具的补充而非替代。表演的情绪组织、节奏把握与现场调度仍依赖真人，技术方更强调授权与署名，以保护演员的数字形象权益。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt" id="contact">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>订阅电视剧AI换脸行业动态</h2>
+          <p>每月一份简报：新剧换脸案例复盘、工具与流程更新、授权合规要点梳理，帮助制作方与行业观察者保持信息同步。</p>
+        </div>
+        <div>
+          <form class="cta-form" id="subForm" novalidate>
+            <input type="email" id="subEmail" placeholder="填写邮箱地址" aria-label="邮箱地址" required>
+            <button class="btn btn-primary" type="submit">立即订阅</button>
+          </form>
+          <p class="cta-note">仅用于专题内容推送，可随时退订。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>电视剧ai换脸</h3>
+        <p>聚焦电视剧AI换脸技术、案例与合规的行业专题站。内容覆盖演员替换、年龄调整、特效替身与多语版本四大应用方向，持续跟踪影视数字化的真实进展。</p>
+      </div>
+      <div>
+        <h3>专题导航</h3>
+        <ul>
+          <li><a href="#cases">换脸案例库</a></li>
+          <li><a href="#process">制作流程</a></li>
+          <li><a href="#insight">行业观察</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关关键词</h3>
+        <ul>
+          <li><a href="#cases">影视AI换脸技术</a></li>
+          <li><a href="#cases">电视剧换脸案例</a></li>
+          <li><a href="#process">AI演员替换</a></li>
+          <li><a href="#insight">数字人影视制作</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 电视剧ai换脸专题 · 视界换脸志</span>
+      <span>内容为行业观察与技术解析，不构成法律建议</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var nav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){nav.classList.remove('open');navToggle.setAttribute('aria-expanded','false');}
+  });
+
+  /* 导航高亮 */
+  var navLinks=Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  function highlight(){
+    var pos=window.scrollY+120,best=null;
+    sections.forEach(function(s){if(s.offsetTop<=pos)best=s;});
+    navLinks.forEach(function(a){a.classList.toggle('active',best&&a.getAttribute('href')==='#'+best.id);});
+  }
+  window.addEventListener('scroll',highlight,{passive:true});
+  highlight();
+
+  /* Toast */
+  var toast=document.getElementById('toast'),timer=null;
+  function showToast(msg){
+    toast.textContent=msg;toast.classList.add('show');
+    clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show');},1900);
+  }
+
+  /* 筛选与搜索 */
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#caseGrid .card'));
+  var searchInput=document.getElementById('searchInput');
+  var emptyTip=document.getElementById('emptyTip');
+  var currentFilter='all';
+
+  function render(){
+    var q=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var tags=card.getAttribute('data-tags')||'';
+      var text=card.textContent.toLowerCase();
+      var passFilter=(currentFilter==='all')||tags.indexOf(currentFilter)>-1;
+      var passQuery=(!q)||text.indexOf(q)>-1;
+      var show=passFilter&&passQuery;
+      card.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    emptyTip.style.display=visible?'none':'block';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      currentFilter=chip.getAttribute('data-filter');
+      render();
+    });
+  });
+  searchInput.addEventListener('input',render);
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.icon-btn.like').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var base=parseInt(btn.getAttribute('data-like'),10);
+      var span=btn.querySelector('span');
+      var on=btn.classList.toggle('on');
+      span.textContent=on?base+1:base;
+      btn.setAttribute('aria-pressed',on?'true':'false');
+      showToast(on?'已点赞该案例':'已取消点赞');
+    });
+  });
+  document.querySelectorAll('.icon-btn.fav').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.classList.toggle('on');
+      btn.textContent=on?'★ 已收藏':'☆ 收藏';
+      showToast(on?'案例已加入收藏':'已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 订阅反馈 */
+  var subForm=document.getElementById('subForm');
+  subForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var val=document.getElementById('subEmail').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)){
+      showToast('请输入有效的邮箱地址');
+      return;
+    }
+    showToast('订阅成功，简报将发送至 '+val);
+    subForm.reset();
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>
