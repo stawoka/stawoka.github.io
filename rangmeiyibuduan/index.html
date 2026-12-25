@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai短剧解说生成_短剧解说文案工具_智能短视频解说引擎</title>
+<meta name="description" content="ai短剧解说生成平台，输入剧集素材即可产出结构化短剧解说文案、配音字幕与分镜提示，支持竖屏短视频解说一键生成，助力短剧解说博主高效创作。">
+<meta name="keywords" content="ai短剧解说生成,短剧解说文案工具,智能短视频解说引擎,AI解说生成">
+<meta name="author" content="跃幕解说工坊">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ai短剧解说生成_短剧解说文案工具_智能短视频解说引擎">
+<meta property="og:description" content="输入短剧片段，自动生成有节奏、有钩子的解说文案与分镜提示，ai短剧解说生成让日更不再卡壳。">
+<meta property="og:image" content="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=1200&q=70">
+<meta name="theme-color" content="#16325c">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Organization",
+      "@id":"https://example.com/#org",
+      "name":"跃幕解说工坊",
+      "url":"https://example.com/",
+      "description":"专注于 ai短剧解说生成 的创作工具服务商，提供解说文案生成、分镜提示与配音字幕一体化工作流。",
+      "foundingDate":"2024-03-18",
+      "email":"hello@example.com",
+      "address":{"@type":"PostalAddress","addressCountry":"CN","addressLocality":"浙江省杭州市"}
+    },
+    {
+      "@type":"WebSite",
+      "@id":"https://example.com/#website",
+      "url":"https://example.com/",
+      "name":"ai短剧解说生成",
+      "inLanguage":"zh-CN",
+      "publisher":{"@id":"https://example.com/#org"},
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":{"@type":"EntryPoint","urlTemplate":"https://example.com/?q={search_term_string}"},
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"ai短剧解说生成需要上传原片吗？","acceptedAnswer":{"@type":"Answer","text":"可以只上传一段剧集文本大纲或台词梗概，也可以连同画面截图一起上传；系统会结合剧情节点自动写出开场钩子、冲突推进和结尾反转。"}},
+        {"@type":"Question","name":"生成的解说文案能直接用于竖屏短视频吗？","acceptedAnswer":{"@type":"Answer","text":"可以。输出默认贴合竖屏节奏，提供多档时长版本，并附带重点画面提示与字幕断句位置，方便直接进入剪辑。"}},
+        {"@type":"Question","name":"文案风格可以自己指定吗？","acceptedAnswer":{"@type":"Answer","text":"支持冷静复盘、犀利吐槽、悬念铺陈、人物剖析等语气，也可以保存团队常用的解说风格档案，长期保持账号辨识度。"}},
+        {"@type":"Question","name":"生成内容会被平台判定为搬运吗？","acceptedAnswer":{"@type":"Answer","text":"解说文案属于二次创作表达，系统会在措辞和结构上做原创性优化；同时建议保留个性化观点与实拍讲解，形成稳定的原创辨识。"}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --navy:#16325c;
+  --navy-deep:#0f2544;
+  --teal:#1f8a8c;
+  --teal-soft:#e3f1f1;
+  --amber:#e0952f;
+  --ink:#1b2430;
+  --ink-2:#3c4a5c;
+  --line:#d6dee8;
+  --bg:#f4f7fa;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(22,50,92,.10);
+  --shadow-sm:0 4px 14px rgba(22,50,92,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.wrap{width:min(92%,var(--maxw));margin-inline:auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.7rem 0;
+}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:clamp(1.05rem,2.4vw,1.32rem);
+  color:var(--navy);letter-spacing:.02em;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(140deg,var(--teal),var(--navy));
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:700;
+}
+.nav-toggle{
+  display:none;background:var(--navy);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .8rem;font-size:.9rem;cursor:pointer;
+}
+.nav-toggle:active{transform:scale(.97)}
+.site-nav ul{
+  list-style:none;display:flex;gap:.35rem;margin:0;padding:0;flex-wrap:wrap;
+}
+.site-nav a{
+  display:block;padding:.45rem .8rem;border-radius:9px;color:var(--ink-2);
+  font-size:.94rem;font-weight:600;transition:background .2s,color .2s;
+}
+.site-nav a:hover,.site-nav a:focus-visible{background:var(--teal-soft);color:var(--navy);text-decoration:none}
+.header-cta{
+  background:var(--amber);color:#20160a;font-weight:700;border-radius:10px;
+  padding:.55rem 1rem;font-size:.92rem;transition:filter .2s,transform .2s;
+}
+.header-cta:hover{filter:brightness(1.06);text-decoration:none;transform:translateY(-1px)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1000px 460px at 88% -10%,rgba(31,138,140,.28),transparent 62%),
+    linear-gradient(165deg,var(--navy) 0%,var(--navy-deep) 78%);
+  color:#eef4fa;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.08fr .92fr;gap:2.4rem;align-items:center;
+  padding:clamp(2.6rem,6vw,4.6rem) 0;
+}
+.hero h1{
+  font-size:clamp(1.75rem,4.6vw,2.85rem);
+  line-height:1.28;margin:.4rem 0 1rem;letter-spacing:.01em;
+}
+.hero h1 span{color:#7fd6d2}
+.eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;
+  color:#9fdad7;border:1px solid rgba(159,218,215,.45);border-radius:999px;
+  padding:.25rem .85rem;margin-bottom:.4rem;
+}
+.hero-lead{font-size:clamp(1rem,1.6vw,1.12rem);color:#c8dbef;max-width:34em;margin:0 0 1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.7rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  border-radius:11px;padding:.75rem 1.4rem;font-weight:700;font-size:.98rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 8px 22px rgba(31,138,140,.35)}
+.btn-primary:hover{background:#1a7677;transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:transparent;color:#dce9f6;border-color:rgba(220,233,246,.4)}
+.btn-ghost:hover{background:rgba(220,233,246,.12);text-decoration:none;transform:translateY(-2px)}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;
+  border-top:1px solid rgba(200,219,239,.22);padding-top:1.2rem;max-width:32rem;
+}
+.hero-stats dt{font-size:1.35rem;font-weight:800;color:#7fd6d2;margin:0}
+.hero-stats dd{margin:0;font-size:.85rem;color:#b3c8de}
+.hero-visual{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(200,219,239,.2);
+  border-radius:20px;padding:.85rem;box-shadow:0 24px 50px rgba(0,0,0,.28);
+  transform:rotate(.6deg);
+}
+.hero-visual img{border-radius:14px;aspect-ratio:16/11;object-fit:cover;width:100%}
+.mock-script{
+  margin-top:.8rem;background:#0c1e36;border-radius:12px;padding:.9rem 1rem;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;color:#a9d7d6;
+  border:1px solid rgba(127,214,210,.25);line-height:1.7;
+}
+.mock-script b{color:#f0c078;font-weight:600}
+
+/* generic section */
+.section{padding:clamp(2.8rem,6vw,4.4rem) 0}
+.section-head{max-width:44rem;margin-bottom:2rem}
+.section-head h2{
+  font-size:clamp(1.4rem,3.1vw,2rem);color:var(--navy);line-height:1.35;margin:.3rem 0 .7rem;
+}
+.section-head p{color:var(--ink-2);margin:0}
+.kicker{
+  font-size:.8rem;letter-spacing:.2em;color:var(--teal);font-weight:700;text-transform:uppercase;
+}
+.bg-white{background:var(--white)}
+.bg-soft{background:var(--teal-soft)}
+
+/* feature grid */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow-sm);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#b7cade}
+.card h3{font-size:1.08rem;color:var(--navy);margin:.2rem 0 .55rem}
+.card p{margin:0;color:var(--ink-2);font-size:.95rem}
+.card-icon{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:var(--teal-soft);color:var(--navy);font-weight:800;margin-bottom:.8rem;
+}
+
+/* workflow */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;counter-reset:s}
+.step{
+  position:relative;background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.4rem 1.2rem 1.2rem;box-shadow:var(--shadow-sm);
+  transition:transform .2s,box-shadow .2s;
+}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  position:absolute;top:-14px;left:1.1rem;
+  background:var(--navy);color:#fff;font-size:.78rem;font-weight:700;
+  padding:.15rem .55rem;border-radius:8px;letter-spacing:.05em;
+}
+.step h3{margin:0 0 .5rem;font-size:1.02rem;color:var(--navy)}
+.step p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* showcase filter */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1.4rem;
+}
+.chip{
+  border:1px solid var(--line);background:var(--white);color:var(--ink-2);
+  border-radius:999px;padding:.42rem 1rem;font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s,transform .2s;
+}
+.chip:hover{border-color:var(--teal);color:var(--navy);transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.search-box{
+  margin-left:auto;display:flex;align-items:center;gap:.5rem;
+  background:var(--white);border:1px solid var(--line);border-radius:999px;
+  padding:.3rem .9rem;
+}
+.search-box input{
+  border:0;outline:0;font-size:.9rem;padding:.3rem 0;width:min(46vw,190px);
+  background:transparent;color:var(--ink);
+}
+.search-box span{color:var(--teal);font-size:.9rem}
+.showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.show-card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s;
+}
+.show-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.show-card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.show-body{padding:1.1rem 1.2rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.tag{
+  align-self:flex-start;font-size:.74rem;font-weight:700;color:var(--teal);
+  background:var(--teal-soft);border-radius:6px;padding:.15rem .55rem;letter-spacing:.04em;
+}
+.show-body h3{margin:0;font-size:1.02rem;color:var(--navy);line-height:1.45}
+.show-body p{margin:0;font-size:.9rem;color:var(--ink-2);flex:1}
+.show-meta{display:flex;align-items:center;gap:.7rem;font-size:.82rem;color:#6b7a8d;margin-top:.3rem}
+.like-btn{
+  margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.25rem .7rem;font-size:.82rem;color:var(--ink-2);cursor:pointer;
+  display:inline-flex;align-items:center;gap:.3rem;transition:all .2s;
+}
+.like-btn:hover{border-color:var(--amber);color:#8a5a10}
+.like-btn.liked{background:var(--amber);border-color:var(--amber);color:#20160a;font-weight:700}
+.empty-hint{grid-column:1/-1;text-align:center;color:var(--ink-2);padding:2rem;border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+/* insight / quote */
+.insight-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center}
+.insight-grid img{border-radius:16px;box-shadow:var(--shadow);width:100%;aspect-ratio:4/3;object-fit:cover}
+.insight-list{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.7rem}
+.insight-list li{
+  background:var(--white);border-left:4px solid var(--teal);border-radius:10px;
+  padding:.75rem 1rem;font-size:.94rem;color:var(--ink-2);box-shadow:var(--shadow-sm);
+}
+.insight-list strong{color:var(--navy)}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;max-width:56rem}
+.faq-item{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1.05rem 1.2rem;font-size:1rem;font-weight:700;color:var(--navy);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+}
+.faq-q:hover{background:#f7fafc}
+.faq-q .sign{color:var(--teal);font-size:1.25rem;line-height:1;transition:transform .25s}
+.faq-q[aria-expanded="true"] .sign{transform:rotate(45deg)}
+.faq-a{padding:0 1.2rem;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease}
+.faq-a p{margin:.2rem 0 1.1rem;font-size:.94rem;color:var(--ink-2)}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(135deg,var(--navy),#1c4a68);
+  color:#eaf3fb;border-radius:20px;padding:clamp(1.8rem,4vw,2.8rem);
+  display:grid;grid-template-columns:1.3fr .7fr;gap:1.6rem;align-items:center;
+  box-shadow:var(--shadow);
+}
+.cta-band h2{margin:.2rem 0 .6rem;font-size:clamp(1.25rem,2.6vw,1.75rem);color:#fff}
+.cta-band p{margin:0;color:#c4d8ea;font-size:.98rem}
+.cta-actions{display:flex;flex-direction:column;gap:.7rem}
+.cta-actions .btn-ghost{border-color:rgba(234,243,251,.45);color:#eaf3fb}
+.copy-toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--navy-deep);color:#fff;padding:.65rem 1.2rem;border-radius:10px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:99;
+  box-shadow:0 10px 26px rgba(0,0,0,.28);
+}
+.copy-toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* footer */
+.site-footer{background:#0f2544;color:#b8cadd;padding:2.8rem 0 1.6rem;margin-top:.5rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:.98rem;margin:0 0 .8rem;letter-spacing:.03em}
+.site-footer p{margin:0;font-size:.9rem;line-height:1.8}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:.9rem}
+.site-footer a{color:#b8cadd;transition:color .2s}
+.site-footer a:hover{color:#7fd6d2;text-decoration:none}
+.footer-bottom{
+  border-top:1px solid rgba(184,202,221,.2);margin-top:2rem;padding-top:1.1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.84rem;color:#8fa6be;
+}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--teal);color:#fff;font-size:1.15rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(31,138,140,.4);opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s;z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem}
+  .hero-visual{transform:none;max-width:560px}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .showcase{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .insight-grid{grid-template-columns:1fr}
+  .cta-band{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .site-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;
+    border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+    max-height:0;overflow:hidden;transition:max-height .32s ease;
+  }
+  .site-nav.open{max-height:520px}
+  .site-nav ul{flex-direction:column;padding:.6rem 1rem 1rem;gap:.15rem}
+  .site-nav a{padding:.7rem .8rem;font-size:1rem}
+  .header-cta{display:none}
+  .grid-2,.grid-3,.steps,.showcase{grid-template-columns:1fr}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{width:100%}
+  .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+  .hero-stats dt{font-size:1.1rem}
+  .footer-grid{grid-template-columns:1fr;gap:1.4rem}
+  .mock-script{font-size:.76rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="ai短剧解说生成 首页">
+      <span class="logo-mark" aria-hidden="true">跃</span>
+      <span>ai短剧解说生成</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">菜单</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#capability">能力亮点</a></li>
+        <li><a href="#flow">生成流程</a></li>
+        <li><a href="#cases">解说样例</a></li>
+        <li><a href="#craft">创作方法</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">开始使用</a></li>
+      </ul>
+    </nav>
+    <a class="header-cta" href="#contact">免费试用</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">短剧解说创作引擎</p>
+        <h1 id="heroTitle">让每一部短剧都有<span>抓人的解说</span>，ai短剧解说生成把三小时剪辑压到二十分钟</h1>
+        <p class="hero-lead">输入剧集梗概、关键台词或者几张画面截图，系统即可产出带钩子的开场、清晰的人物关系线、层层递进的反转节奏，以及可落地的分镜提示与字幕断句，让日更从卡壳变成流程。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">立即体验生成</a>
+          <a class="btn btn-ghost" href="#cases">查看解说样例</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>18秒</dt><dd>平均生成一份完整解说稿</dd></div>
+          <div><dt>6种</dt><dd>解说语气与叙事结构可选</dd></div>
+          <div><dt>4档</dt><dd>时长版本自动匹配节奏</dd></div>
+        </dl>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=900&q=70" alt="剪辑师在双屏工作台前整理短剧解说素材并对照时间线">
+        <div class="mock-script">
+          <b>【开场钩子】</b> 她在婚礼上只说了三个字，全场却安静了。<br>
+          <b>【冲突】</b> 男方家的账本被摆上桌，二十年的体面当场碎掉。<br>
+          <b>【反转】</b> 那个一直在角落数钱的人，才是真正的委托人。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white" id="capability" aria-labelledby="capTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">能力亮点</p>
+        <h2 id="capTitle">ai短剧解说生成不只是写文案，而是把解说的每一个环节都串起来</h2>
+        <p>短剧解说的难点从来不是句子会不会写，而是开场能不能留住人、节奏能不能顶住划走、观点能不能撑起账号辨识度。我们把这三件事拆成可复用的能力模块。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">钩</div>
+          <h3>三秒开场钩子</h3>
+          <p>根据剧情核心矛盾自动生成多组开场说法，从人物处境、异常细节、悬念提问三个方向出稿，优先选择能引发停留的表述。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">线</div>
+          <h3>人物关系自动梳理</h3>
+          <p>把散落在多集里的身份、动机与恩怨整理成时间线，避免解说中出现前后矛盾，让观众一听就明白谁在算计谁。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">节</div>
+          <h3>节奏与断句控制</h3>
+          <p>按口语呼吸感切分句子，标出停顿点与重音词，导出后可直接交给配音或用于字幕对齐，减少后期返工。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">镜</div>
+          <h3>画面提示配套输出</h3>
+          <p>每段解说附带建议画面与特写点，告诉你该给人物眼神、道具细节还是环境空镜，剪辑时不必反复回看原片。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">风</div>
+          <h3>账号风格档案</h3>
+          <p>保存你惯用的口头语、语速偏好与观点立场，后续生成自动沿用，久而久之形成稳定的识别度，而不是每期都换一种腔调。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">查</div>
+          <h3>合规与表述提醒</h3>
+          <p>对过激评价、绝对化用语与可能引发争议的表述给出替换建议，让解说在表达立场的同时保留安全边界。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="flow" aria-labelledby="flowTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">生成流程</p>
+        <h2 id="flowTitle">四步完成一条短剧解说，从素材到成稿一气呵成</h2>
+        <p>整个过程围绕 ai短剧解说生成的主线展开，任何一步都可以回退修改，不必推倒重来。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>录入素材</h3>
+          <p>粘贴剧情梗概或分集大纲，也可以上传关键截图与台词片段，系统会自动提取人物与事件节点。</p>
+        </article>
+        <article class="step">
+          <h3>设定角度</h3>
+          <p>选择解说切入方向：人物剖析、悬念复盘、爽点拆解或情感解读，并指定目标时长。</p>
+        </article>
+        <article class="step">
+          <h3>生成与打磨</h3>
+          <p>一次输出多组候选解说稿，可逐段改写、替换开场、调整语序，实时查看字数与节奏提示。</p>
+        </article>
+        <article class="step">
+          <h3>导出交付</h3>
+          <p>导出纯文案、带时间轴的配音稿与字幕断句文件，直接进入剪辑轨道即可配画面。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white" id="cases" aria-labelledby="casesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">解说样例</p>
+        <h2 id="casesTitle">不同题材的解说稿，ai短剧解说生成都能给出合适的处理方式</h2>
+        <p>下面是我们近期整理的样例卡片，可按题材或时长筛选，也能直接输入关键词检索。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="样例筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="悬疑" aria-pressed="false">悬疑</button>
+        <button class="chip" data-filter="都市" aria-pressed="false">都市</button>
+        <button class="chip" data-filter="古装" aria-pressed="false">古装</button>
+        <button class="chip" data-filter="家庭" aria-pressed="false">家庭</button>
+        <label class="search-box">
+          <input type="search" id="caseSearch" placeholder="搜索解说主题，例如：反转" aria-label="搜索解说样例">
+          <span aria-hidden="true">⌕</span>
+        </label>
+      </div>
+
+      <div class="showcase" id="showcase">
+        <article class="show-card" data-tags="悬疑 反转" data-title="雨夜失踪案的解说首句设计">
+          <img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=800&q=70" alt="雨夜街道的灯光与湿润地面，用于悬疑短剧解说首句配图">
+          <div class="show-body">
+            <span class="tag">悬疑 · 90秒</span>
+            <h3>雨夜失踪案：第一句话就要让人停下划动</h3>
+            <p>解说先把失踪时间点抛出来，再回卷到那晚的三通电话，结尾用证物位置完成反转。</p>
+            <div class="show-meta">
+              <span>1200 字稿</span>
+              <button class="like-btn" type="button" data-like>♡ <b>128</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show-card" data-tags="都市 职场" data-title="都市职场短剧解说结构拆解">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=70" alt="现代城市写字楼玻璃幕墙与办公区，用于都市短剧解说配图">
+          <div class="show-body">
+            <span class="tag">都市 · 60秒</span>
+            <h3>会议室里的权力交接，解说如何讲得干净利落</h3>
+            <p>把三条职场暗线压缩成两个冲突点，开场讲结果，中段补动机，结尾落在人物选择上。</p>
+            <div class="show-meta">
+              <span>860 字稿</span>
+              <button class="like-btn" type="button" data-like>♡ <b>96</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show-card" data-tags="古装 权谋" data-title="古装权谋短剧解说三幕式写法">
+          <img src="https://images.unsplash.com/photo-1508854710579-5bc4574d0e7c?auto=format&fit=crop&w=800&q=70" alt="古建筑飞檐与灯笼光影，用于古装权谋短剧解说配图">
+          <div class="show-body">
+            <span class="tag">古装 · 150秒</span>
+            <h3>一封密信牵出的三方势力，解说节奏怎么排</h3>
+            <p>先立人物立场，再借书信内容推进事件，最后以身份揭晓收束，避免大量名词堆砌。</p>
+            <div class="show-meta">
+              <span>1850 字稿</span>
+              <button class="like-btn" type="button" data-like>♡ <b>211</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show-card" data-tags="家庭 情感" data-title="家庭剧情绪线索的解说处理">
+          <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=70" alt="一家人围坐餐桌的自然光场景，用于家庭情感短剧解说配图">
+          <div class="show-body">
+            <span class="tag">家庭 · 75秒</span>
+            <h3>饭桌上的一句话，如何讲出十几年的心结</h3>
+            <p>从细节切入家庭关系，用对比句交代人物委屈，结尾不喊口号，只留一个安静的画面。</p>
+            <div class="show-meta">
+              <span>940 字稿</span>
+              <button class="like-btn" type="button" data-like>♡ <b>154</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show-card" data-tags="悬疑 刑侦" data-title="刑侦短剧解说的信息密度控制">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=70" alt="电影院座椅与银幕光线，用于刑侦短剧解说配图">
+          <div class="show-body">
+            <span class="tag">悬疑 · 120秒</span>
+            <h3>连环案件解说：把复杂线索讲成一条直线</h3>
+            <p>时间、地点、动机三要素先行，再补充旁证，人群关系用一句话概括后才展开。</p>
+            <div class="show-meta">
+              <span>1520 字稿</span>
+              <button class="like-btn" type="button" data-like>♡ <b>183</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show-card" data-tags="都市 情感" data-title="都市情感短剧的反转铺垫">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=70" alt="暖色调低照度室内氛围，用于都市情感短剧解说配图">
+          <div class="show-body">
+            <span class="tag">都市 · 45秒</span>
+            <h3>四十五秒讲完一次复合：开场即高潮</h3>
+            <p>把复合的动机藏在两句对话里，中段用回忆压缩时间，结尾用一句追问把观众留在评论区。</p>
+            <div class="show-meta">
+              <span>560 字稿</span>
+              <button class="like-btn" type="button" data-like>♡ <b>77</b></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-hint" id="emptyHint" hidden>没有匹配到相关解说样例，试试更换关键词，例如“反转”“家庭”“古装”。</p>
+    </div>
+  </section>
+
+  <section class="section" id="craft" aria-labelledby="craftTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">创作方法</p>
+        <h2 id="craftTitle">解说的好坏，取决于节奏与观点的配合</h2>
+        <p>工具负责把重复劳动压缩，判断仍然来自创作者。以下几条是我们和短剧解说作者长期打磨出来的经验，ai短剧解说生成也在同步吸收这些规则。</p>
+      </div>
+      <div class="insight-grid">
+        <div>
+          <img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=70" alt="创作者在笔记本前记录短剧解说节奏笔记与分镜要点">
+        </div>
+        <div>
+          <p>一条解说如果开场没有异常信息，观众三秒就会划走；如果中段只有情节复述，观众会关掉声音；如果结尾没有观点或情绪落点，评论区就安静得像没发生过。我们把这三点写成生成规则，让每一版解说稿都天然具备可读的骨架。</p>
+          <ul class="insight-list">
+            <li><strong>开场给异常：</strong>先说结果或反常识细节，把“为什么”留给后面。</li>
+            <li><strong>中段给线索：</strong>每三十秒推进一个新信息，避免长段复述。</li>
+            <li><strong>结尾给立场：</strong>用一句克制判断收束，让观众有可以讨论的入口。</li>
+            <li><strong>画面给特写：</strong>让解说词与镜头同频，减少观众的理解成本。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-soft" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">常见问题</p>
+        <h2 id="faqTitle">关于 ai短剧解说生成，创作者最常问的几件事</h2>
+        <p>点击问题展开详细说明，如果仍有疑问，可以在下方留下你们的素材类型与更新频率。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">ai短剧解说生成需要上传原片吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>不强制。你可以只提供剧情梗概、分集大纲或关键台词，也可以连带上传几张画面截图，系统会结合人物与事件自动组织解说结构。没有原片时，也能先产出可用的基础解说稿，再根据实际素材微调。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">生成的解说文案能直接用于竖屏短视频吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。输出默认贴合竖屏节奏，提供四十五秒、六十秒、九十秒与一百五十秒等多档版本，并附带画面提示与字幕断句位置，复制到剪辑软件后基本无需大改。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">文案风格可以自己指定吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>支持冷静复盘、犀利吐槽、悬念铺陈、人物剖析、情感解读等语气，也可以把你的常用口头语和观点偏好保存成风格档案，后续生成自动沿用，保证账号整体语调统一。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">生成内容会被平台判定为搬运吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>解说文案属于二次创作表达，系统会在措辞、句式和结构上做原创性优化。实际发布时建议保留个人观点与口播镜头，形成稳定的辨识度，这比单纯依赖文本更容易通过原创审核。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">团队协作可以一起使用吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>支持多人协作，解说稿可共享给剪辑、配音与运营同学，修改记录保留在稿件内，方便按集数追踪进度，避免同一部剧被多人重复写稿。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <p class="kicker" style="color:#9fdad7">开始使用</p>
+          <h2 id="contactTitle">现在就生成第一份短剧解说稿</h2>
+          <p>告诉我们你的账号题材与更新频率，我们会给出适配的解说结构建议，并开通一份可直接使用的试用额度。</p>
+        </div>
+        <div class="cta-actions">
+          <button class="btn btn-primary" type="button" id="copyLinkBtn">复制本页链接</button>
+          <button class="btn btn-ghost" type="button" id="shareBtn">分享给搭档</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>跃幕解说工坊</h3>
+        <p>专注短剧解说创作提效，提供从素材整理、解说文案到配音字幕的完整工具链。ai短剧解说生成帮助内容团队把精力留给选题与观点，而不是重复劳动。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#capability">能力亮点</a></li>
+          <li><a href="#flow">生成流程</a></li>
+          <li><a href="#cases">解说样例</a></li>
+          <li><a href="#craft">创作方法</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用场景</h3>
+        <ul>
+          <li><a href="#cases">悬疑短剧解说</a></li>
+          <li><a href="#cases">都市短剧解说</a></li>
+          <li><a href="#cases">古装短剧解说</a></li>
+          <li><a href="#cases">家庭情感解说</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与支持</h3>
+        <ul>
+          <li>邮箱：hello@example.com</li>
+          <li>工作时间：周一至周六 09:30–20:00</li>
+          <li>地址：浙江省杭州市</li>
+          <li><a href="#faq">查看常见问题</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 跃幕解说工坊 · ai短剧解说生成</span>
+      <span>内容输出由创作者审核后发布，解说稿建议结合实拍口播使用</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="copy-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  if (navToggle && siteNav) {
+    navToggle.addEventListener('click', function(){
+      var open = siteNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    siteNav.addEventListener('click', function(e){
+      if (e.target.tagName === 'A'){
+        siteNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* 样例筛选与搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.show-card'));
+  var searchInput = document.getElementById('caseSearch');
+  var emptyHint = document.getElementById('emptyHint');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = (card.getAttribute('data-tags') || '').toLowerCase();
+      var title = (card.getAttribute('data-title') || '').toLowerCase();
+      var text = (card.textContent || '').toLowerCase();
+      var matchTag = activeFilter === 'all' || tags.indexOf(activeFilter.toLowerCase()) > -1;
+      var matchQuery = q === '' || title.indexOf(q) > -1 || text.indexOf(q) > -1;
+      var show = matchTag && matchQuery;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    if (emptyHint) emptyHint.hidden = visible !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilter);
+    searchInput.addEventListener('search', applyFilter);
+  }
+
+  /* 点赞状态切换 */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var num = btn.querySelector('b');
+      var liked = btn.classList.toggle('liked');
+      var current = parseInt(num.textContent, 10) || 0;
+      num.textContent = liked ? (current + 1) : Math.max(0, current - 1);
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      var panel = q.nextElementSibling;
+      /* 收起其他 */
+      document.querySelectorAll('.faq-q').forEach(function(other){
+        if (other !== q) {
+          other.setAttribute('aria-expanded','false');
+          if (other.nextElementSibling) other.nextElementSibling.style.maxHeight = '0px';
+        }
+      });
+      if (expanded) {
+        q.setAttribute('aria-expanded','false');
+        if (panel) panel.style.maxHeight = '0px';
+      } else {
+        q.setAttribute('aria-expanded','true');
+        if (panel) panel.style.maxHeight = panel.scrollHeight + 40 + 'px';
+      }
+    });
+  });
+
+  /* Toast 提示 */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyLinkBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制到剪贴板');
+        }, function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      } else {
+        showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+      }
+    });
+  }
+
+  /* 分享提示 */
+  var shareBtn = document.getElementById('shareBtn');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function(){
+      if (navigator.share) {
+        navigator.share({ title: 'ai短剧解说生成', text: '短剧解说文案与分镜提示一键生成的工具页', url: window.location.href })
+          .then(function(){ showToast('已发起分享'); })
+          .catch(function(){ showToast('分享已取消，可改为复制本页链接'); });
+      } else {
+        showToast('已准备好分享方式：可复制本页链接发给搭档');
+      }
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      if (window.scrollY > 420) toTop.classList.add('show');
+      else toTop.classList.remove('show');
+    }, { passive: true });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* 初始筛选状态 */
+  applyFilter();
+})();
+</script>
+</body>
+</html>
